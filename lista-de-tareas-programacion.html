@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+      background-color: #f7f7f7;
+    }
+    input, button {
+      padding: 8px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background-color: white;
+      margin: 5px auto;
+      padding: 10px;
+      width: 250px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    li.completada {
+      text-decoration: line-through;
+      color: gray;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body onload="cargar_tareas()">
+
+  <h1>Lista de tareas</h1>
+  <input type="text" id="tarea" placeholder="Nueva tarea...">
+  <button onclick="agregar()">Agregar</button>
+
+  <h2>Tareas:</h2>
+  <ul id="tareas"></ul>
+
+  <script>
+    let Lista = [
+      { texto: 'Sacar la basura', completada: false },
+      { texto: 'Hacer la cama', completada: false },
+      { texto: 'Lavar los platos', completada: false }
+    ];
+
+    function agregar() {
+      const tareaInput = document.getElementById('tarea');
+      const nuevaTarea = tareaInput.value.trim();
+      if (nuevaTarea === '') {
+        alert('Por favor, escribe una tarea.');
+        return;
+      }
+      Lista.push({ texto: nuevaTarea, completada: false });
+      tareaInput.value = '';
+      cargar_tareas();
+    }
+
+    function cargar_tareas() {
+      const listaHtml = document.getElementById('tareas');
+      listaHtml.innerHTML = ''; // limpia la lista antes de recargar
+
+      Lista.forEach((tarea, i) => {
+        const li = document.createElement('li');
+        if (tarea.completada) li.classList.add('completada');
+
+        const texto = document.createTextNode(tarea.texto);
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = tarea.completada;
+        checkbox.onclick = () => marcar_tarea(i);
+
+        li.appendChild(checkbox);
+        li.appendChild(texto);
+        listaHtml.appendChild(li);
+      });
+    }
+
+    function marcar_tarea(index) {
+      Lista[index].completada = !Lista[index].completada;
+      cargar_tareas();
+    }
+  </script>
+
+</body>
+</html>
